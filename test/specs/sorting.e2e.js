@@ -1,11 +1,12 @@
 import loginPage from '../pageobjects/login.page.js'
 import inventoryPage from '../pageobjects/inventory.page.js'
+import { CREDENTIALS } from '../data/constants.js'
 
 describe('Sorting', () => {
 
     beforeEach(async () => {
         await loginPage.open()
-        await loginPage.login('standard_user', 'secret_sauce')
+        await loginPage.login(CREDENTIALS.STANDARD_USER, CREDENTIALS.VALID_PASSWORD)
     })
 
     const sortingOptions = [

@@ -1,12 +1,13 @@
 import loginPage from '../pageobjects/login.page.js'
 import inventoryPage from '../pageobjects/inventory.page.js'
 import cartPage from '../pageobjects/cart.page.js'
+import { URLS, CREDENTIALS } from '../data/constants.js'
 
 describe('Cart', () => {
 
     beforeEach(async () => {
         await loginPage.open()
-        await loginPage.login('standard_user', 'secret_sauce')
+        await loginPage.login(CREDENTIALS.STANDARD_USER, CREDENTIALS.VALID_PASSWORD)
     })
 
     it('TC-5: should save cart items after logout and login again', async () => {
@@ -22,15 +23,15 @@ describe('Cart', () => {
 
         await inventoryPage.clickLogout()
 
-        await expect(browser).toHaveUrl(expect.stringContaining('saucedemo.com'))
+        await expect(browser).toHaveUrl(expect.stringContaining(URLS.BASE))
         await expect(loginPage.inputUsername).toHaveValue('')
         await expect(loginPage.inputPassword).toHaveValue('')
 
-        await loginPage.login('standard_user', 'secret_sauce')
+        await loginPage.login(CREDENTIALS.STANDARD_USER, CREDENTIALS.VALID_PASSWORD)
 
         await inventoryPage.clickCart()
 
-        await expect(browser).toHaveUrl(expect.stringContaining('/cart'))
+        await expect(browser).toHaveUrl(expect.stringContaining(URLS.CART))
         await expect(cartPage.cartItems).toBeElementsArrayOfSize(1)
         await expect(cartPage.cartItemName).toHaveText(itemName)
     })

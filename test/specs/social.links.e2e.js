@@ -1,23 +1,24 @@
 import loginPage from '../pageobjects/login.page.js'
 import footerPage from '../pageobjects/footer.page.js'
+import { CREDENTIALS } from '../data/constants.js'
 
 describe('Social Media Links', () => {
 
     beforeEach(async () => {
         await loginPage.open()
-        await loginPage.login('standard_user', 'secret_sauce')
+        await loginPage.login(CREDENTIALS.STANDARD_USER, CREDENTIALS.VALID_PASSWORD)
     })
 
     const socialLinks = [
-        { name: 'Twitter', click: () => footerPage.clickTwitter(), urlPattern: /twitter\.com|x\.com/ },
-        { name: 'Facebook', click: () => footerPage.clickFacebook(), urlPattern: /facebook\.com/ },
-        { name: 'LinkedIn', click: () => footerPage.clickLinkedin(), urlPattern: /linkedin\.com/ }
+        { name: 'Twitter', open: () => footerPage.openTwitter(), urlPattern: /twitter\.com|x\.com/ },
+        { name: 'Facebook', open: () => footerPage.openFacebook(), urlPattern: /facebook\.com/ },
+        { name: 'LinkedIn', open: () => footerPage.openLinkedin(), urlPattern: /linkedin\.com/ }
     ]
 
-    for (const { name, click, urlPattern } of socialLinks) {
+    for (const { name, open, urlPattern } of socialLinks) {
         it(`TC-7: should open ${name} on a new tab`, async () => {
 
-            await click()
+            await open()
 
             await browser.waitUntil(
                 async () => (await browser.getWindowHandles()).length > 1,

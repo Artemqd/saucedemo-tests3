@@ -1,11 +1,12 @@
 import loginPage from '../pageobjects/login.page.js'
 import inventoryPage from '../pageobjects/inventory.page.js'
+import { URLS, CREDENTIALS } from '../data/constants.js'
 
 describe('Logout', () => {
 
     beforeEach(async () => {
         await loginPage.open()
-        await loginPage.login('standard_user', 'secret_sauce')
+        await loginPage.login(CREDENTIALS.STANDARD_USER, CREDENTIALS.VALID_PASSWORD)
     })
 
     it('TC-4: should logout successfully', async () => {
@@ -15,7 +16,7 @@ describe('Logout', () => {
 
         await inventoryPage.clickLogout()
 
-        await expect(browser).toHaveUrl(expect.stringContaining('saucedemo.com'))
+        await expect(browser).toHaveUrl(expect.stringContaining(URLS.BASE))
         await expect(loginPage.inputUsername).toHaveValue('')
         await expect(loginPage.inputPassword).toHaveValue('')
     })

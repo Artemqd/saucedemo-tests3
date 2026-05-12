@@ -14,15 +14,15 @@ class FooterPage extends Page {
         return $('[data-test="social-linkedin"]')
     }
 
-    async clickTwitter () {
+    async openTwitter () {
         await this.twitterIcon.click()
     }
 
-    async clickFacebook () {
+    async openFacebook () {
         await this.facebookIcon.click()
     }
 
-    async clickLinkedin () {
+    async openLinkedin () {
         await this.linkedinIcon.click()
     }
 }
